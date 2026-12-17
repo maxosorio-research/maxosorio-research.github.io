@@ -1,9 +1,43 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://maxosorio-research.github.io/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://maxosorio-research.github.io/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://maxosorio-research.github.io/es/"/>
   </url>
   <url>
-    <loc>https://maxosorio-research.github.io/Publicaciones/</loc>
+    <loc>https://maxosorio-research.github.io/es/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://maxosorio-research.github.io/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://maxosorio-research.github.io/es/"/>
+  </url>
+  <url>
+    <loc>https://maxosorio-research.github.io/research/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://maxosorio-research.github.io/research/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://maxosorio-research.github.io/es/investigacion/"/>
+  </url>
+  <url>
+    <loc>https://maxosorio-research.github.io/es/investigacion/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://maxosorio-research.github.io/research/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://maxosorio-research.github.io/es/investigacion/"/>
+  </url>
+  <url>
+    <loc>https://maxosorio-research.github.io/experience/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://maxosorio-research.github.io/experience/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://maxosorio-research.github.io/es/experiencia/"/>
+  </url>
+  <url>
+    <loc>https://maxosorio-research.github.io/es/experiencia/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://maxosorio-research.github.io/experience/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://maxosorio-research.github.io/es/experiencia/"/>
+  </url>
+  <url>
+    <loc>https://maxosorio-research.github.io/cv/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://maxosorio-research.github.io/cv/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://maxosorio-research.github.io/es/cv/"/>
+  </url>
+  <url>
+    <loc>https://maxosorio-research.github.io/es/cv/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://maxosorio-research.github.io/cv/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://maxosorio-research.github.io/es/cv/"/>
   </url>
 </urlset>

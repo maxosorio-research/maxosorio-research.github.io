@@ -1,14 +1,14 @@
 {
-  "name": "Maximiliano Osorio Requena",
-  "short_name": "Maximiliano Osorio",
-  "description": "Economía, políticas públicas, datos e investigación aplicada.",
-  "start_url": ".",
+  "name": "Maximiliano Osorio-Requena",
+  "short_name": "Osorio-Requena",
+  "description": "Political economy, electoral behavior and computational social science.",
+  "start_url": "/",
   "display": "standalone",
-  "background_color": "#f8f1e6",
-  "theme_color": "#f8f1e6",
+  "background_color": "#f8f7f3",
+  "theme_color": "#f8f7f3",
   "icons": [
     {
-      "src": "assets/img/favicon.svg",
+      "src": "/assets/img/favicon.svg",
       "sizes": "any",
       "type": "image/svg+xml"
     }

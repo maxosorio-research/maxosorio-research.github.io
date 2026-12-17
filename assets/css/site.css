@@ -1,0 +1,555 @@
+/* Maximiliano Osorio-Requena: sitio académico.
+   Sistema visual «editorial académico» (rediseño 2026-12). */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+:root {
+  --ivory: #f8f7f3;
+  --oxford: #123b32;
+  --ink: #202321;
+  --burgundy: #762d3d;
+  /* Texto secundario. El gris piedra #777872 da 4,2:1 sobre marfil;
+     este tono algo más oscuro pasa 4,5:1 en texto pequeño. */
+  --stone: #696a64;
+  --rule: #deddd6;
+
+  --display: "EB Garamond", Garamond, "Times New Roman", serif;
+  --serif: "Source Serif 4", Georgia, "Times New Roman", serif;
+  --sans: Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, Consolas, monospace;
+
+  --wrap: 68rem;
+  --measure: 40rem;
+  --gutter: clamp(1.25rem, 5vw, 3rem);
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--ivory);
+  color: var(--ink);
+  font-family: var(--serif);
+  font-size: 1.0625rem;
+  line-height: 1.6;
+  font-optical-sizing: auto;
+  -webkit-font-smoothing: antialiased;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+h1,
+h2,
+h3,
+p,
+figure {
+  margin: 0;
+}
+
+a {
+  color: var(--burgundy);
+  text-decoration-line: underline;
+  text-decoration-thickness: 1px;
+  text-decoration-color: color-mix(in srgb, var(--burgundy) 35%, transparent);
+  text-underline-offset: 0.2em;
+}
+
+a:hover {
+  text-decoration-color: currentColor;
+}
+
+a:focus-visible {
+  outline: 2px solid var(--oxford);
+  outline-offset: 3px;
+}
+
+.wrap {
+  max-width: var(--wrap);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+.skip-link {
+  position: absolute;
+  top: 0.75rem;
+  left: 0.75rem;
+  z-index: 10;
+  padding: 0.5rem 0.75rem;
+  background: var(--oxford);
+  color: var(--ivory);
+  font-family: var(--sans);
+  font-size: 0.875rem;
+  transform: translateY(-200%);
+}
+
+.skip-link:focus {
+  transform: none;
+}
+
+/* Encabezado */
+
+.site-header {
+  border-bottom: 1px solid var(--rule);
+}
+
+.site-header .wrap {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem 2rem;
+  padding-block: 1.25rem;
+}
+
+.brand {
+  color: var(--oxford);
+  font-family: var(--display);
+  font-size: 1.375rem;
+  font-weight: 500;
+  line-height: 1.2;
+  text-decoration: none;
+}
+
+.nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.5rem 1.75rem;
+  font-family: var(--sans);
+  font-size: 0.8125rem;
+  font-weight: 500;
+}
+
+.nav a {
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.nav a:hover {
+  color: var(--burgundy);
+}
+
+.nav a[aria-current="page"] {
+  color: var(--oxford);
+  text-decoration: underline;
+  text-decoration-color: var(--oxford);
+  text-underline-offset: 0.45em;
+}
+
+.lang {
+  padding-left: 1.75rem;
+  border-left: 1px solid var(--rule);
+  color: var(--stone);
+  font-family: var(--mono);
+  font-size: 0.75rem;
+  font-weight: 400;
+  letter-spacing: 0.04em;
+}
+
+.lang [aria-current] {
+  color: var(--oxford);
+  font-weight: 500;
+}
+
+.lang a {
+  color: var(--stone);
+}
+
+/* Presentación de la portada */
+
+.intro {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 15rem;
+  gap: clamp(2rem, 6vw, 4.5rem);
+  align-items: start;
+  padding-block: clamp(2.5rem, 6vw, 4.5rem) clamp(2.25rem, 4vw, 3rem);
+}
+
+h1 {
+  margin-bottom: 0.6rem;
+  color: var(--oxford);
+  font-family: var(--display);
+  font-size: clamp(2.5rem, 5vw, 3.5rem);
+  font-weight: 500;
+  line-height: 1.05;
+  letter-spacing: -0.005em;
+}
+
+.nowrap {
+  white-space: nowrap;
+}
+
+.fields {
+  margin-bottom: 0.3rem;
+  font-family: var(--display);
+  font-size: clamp(1.15rem, 2vw, 1.375rem);
+  font-style: italic;
+  line-height: 1.35;
+}
+
+.affiliation {
+  margin-bottom: 1.75rem;
+  color: var(--stone);
+  font-family: var(--sans);
+  font-size: 0.8125rem;
+}
+
+.bio p {
+  max-width: var(--measure);
+}
+
+.bio p + p {
+  margin-top: 0.9em;
+}
+
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  margin: 1.5rem 0 0;
+  padding: 0;
+  list-style: none;
+  font-family: var(--sans);
+  font-size: 0.875rem;
+}
+
+/* El punto va al final de cada enlace, para que al partirse la línea
+   no quede un separador suelto al comienzo del renglón. */
+.links li:not(:last-child)::after {
+  margin-inline: 0.65rem;
+  color: var(--stone);
+  content: "·";
+}
+
+.portrait {
+  padding-top: 0.5rem;
+}
+
+.portrait img {
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  object-position: 50% 30%;
+}
+
+/* Secciones y listas de trabajos */
+
+.section {
+  padding-block: clamp(2rem, 4vw, 2.75rem);
+  border-top: 1px solid var(--rule);
+}
+
+.section-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.25rem 1rem;
+  margin-bottom: 1.5rem;
+}
+
+h2 {
+  color: var(--oxford);
+  font-family: var(--display);
+  font-size: 1.625rem;
+  font-weight: 500;
+  line-height: 1.2;
+}
+
+.section-head a {
+  font-family: var(--sans);
+  font-size: 0.8125rem;
+}
+
+.entries {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.entry {
+  display: grid;
+  grid-template-columns: 5rem minmax(0, 1fr);
+  gap: 1.5rem;
+  padding-block: 1.25rem;
+  border-top: 1px solid var(--rule);
+}
+
+.entry:first-child {
+  padding-top: 0;
+  border-top: 0;
+}
+
+.entry:last-child {
+  padding-bottom: 0;
+}
+
+.year {
+  padding-top: 0.2rem;
+  color: var(--stone);
+  font-family: var(--mono);
+  font-size: 0.8125rem;
+}
+
+.entry h3 {
+  max-width: 44rem;
+  font-family: var(--serif);
+  font-size: 1.125rem;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.translation {
+  max-width: 44rem;
+  margin-top: 0.2rem;
+  color: var(--stone);
+  font-style: italic;
+}
+
+.summary {
+  max-width: var(--measure);
+  margin-top: 0.2rem;
+}
+
+.meta + .summary {
+  margin-top: 0.4rem;
+}
+
+.meta {
+  margin-top: 0.45rem;
+  color: var(--stone);
+  font-family: var(--sans);
+  font-size: 0.8125rem;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.25rem;
+  margin-top: 0.45rem;
+  font-family: var(--sans);
+  font-size: 0.8125rem;
+}
+
+/* Páginas interiores */
+
+.page-head {
+  padding-block: clamp(2.5rem, 6vw, 4rem) clamp(1.75rem, 3vw, 2.5rem);
+}
+
+.page-head h1 {
+  font-size: clamp(2.25rem, 4vw, 3rem);
+}
+
+.lede {
+  max-width: var(--measure);
+  margin-top: 0.75rem;
+  font-size: 1.1875rem;
+  line-height: 1.5;
+}
+
+.areas {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.5rem 2.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.areas h3 {
+  color: var(--oxford);
+  font-family: var(--display);
+  font-size: 1.25rem;
+  font-weight: 500;
+  line-height: 1.25;
+}
+
+.areas p {
+  margin-top: 0.3rem;
+  font-size: 0.9375rem;
+  line-height: 1.55;
+}
+
+.entry[id] {
+  scroll-margin-top: 1.5rem;
+}
+
+.label {
+  margin-bottom: 0.35rem;
+  color: var(--oxford);
+  font-family: var(--sans);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.abstract {
+  max-width: var(--measure);
+  margin-top: 1.25rem;
+}
+
+.cite {
+  max-width: 44rem;
+  margin-top: 1.25rem;
+  font-family: var(--sans);
+  font-size: 0.8125rem;
+}
+
+.cite summary {
+  width: fit-content;
+  color: var(--burgundy);
+  cursor: pointer;
+}
+
+.cite summary:focus-visible {
+  outline: 2px solid var(--oxford);
+  outline-offset: 3px;
+}
+
+/* Cita APA con sangría francesa. */
+.cite .apa {
+  margin-top: 0.75rem;
+  padding-left: 1.5em;
+  font-family: var(--serif);
+  font-size: 0.9375rem;
+  text-indent: -1.5em;
+}
+
+.cite pre {
+  margin: 0.75rem 0 0;
+  padding: 0.875rem 1rem;
+  overflow-x: auto;
+  border: 1px solid var(--rule);
+  background: #f1efe8;
+  font-family: var(--mono);
+  font-size: 0.75rem;
+  line-height: 1.55;
+}
+
+/* Página de CV */
+
+.page-head .actions {
+  margin-top: 1.25rem;
+  font-size: 0.875rem;
+}
+
+.with-crest {
+  display: grid;
+  grid-template-columns: 2.25rem minmax(0, 1fr);
+  gap: 1rem;
+  align-items: start;
+}
+
+.crest {
+  width: 2.25rem;
+  margin-top: 0.15rem;
+}
+
+.defs {
+  display: grid;
+  grid-template-columns: 10rem minmax(0, 1fr);
+  gap: 0.6rem 1.5rem;
+  margin: 0;
+}
+
+.defs dt {
+  padding-top: 0.2rem;
+  color: var(--stone);
+  font-family: var(--sans);
+  font-size: 0.8125rem;
+}
+
+.defs dd {
+  margin: 0;
+}
+
+/* Pie */
+
+.site-footer {
+  margin-top: clamp(1.5rem, 4vw, 3rem);
+  border-top: 1px solid var(--rule);
+  color: var(--stone);
+  font-family: var(--sans);
+  font-size: 0.8125rem;
+}
+
+.site-footer .wrap {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.75rem 2rem;
+  padding-block: 1.75rem 2.5rem;
+}
+
+.footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.25rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Pantallas angostas */
+
+@media (max-width: 720px) {
+  .site-header .wrap {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .nav {
+    gap: 0.5rem 1.25rem;
+  }
+
+  .lang {
+    padding-left: 1.25rem;
+  }
+
+  .intro {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+
+  .portrait {
+    order: -1;
+    width: 7.5rem;
+    padding-top: 0;
+  }
+
+  /* minmax(0, 1fr) y no 1fr: así el bloque BibTeX se desplaza por dentro
+     en vez de ensanchar la columna y cortar el texto. */
+  .entry {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.25rem;
+  }
+
+  .areas {
+    grid-template-columns: 1fr;
+  }
+
+  .defs {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+
+  .defs dd + dt {
+    margin-top: 0.75rem;
+  }
+
+  .year {
+    padding-top: 0;
+  }
+}

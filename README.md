@@ -1,20 +1,34 @@
-# Maximiliano Osorio Web
+# Sitio de Maximiliano Osorio-Requena
 
-Sitio personal estático de Maximiliano Osorio Requena, listo para publicarse en GitHub Pages.
+Sitio académico estático y bilingüe, publicado con GitHub Pages en https://maxosorio-research.github.io/. No necesita compilación: los archivos se publican tal cual.
 
 ## Estructura
 
-- `index.html`: página principal.
-- `assets/css/styles.css`: estilos del sitio.
-- `assets/js/main.js`: navegación móvil y animaciones de aparición.
-- `assets/img/`: foto de perfil y favicon.
-- `assets/docs/cv-maximiliano-osorio-r.pdf`: CV descargable.
-- `robots.txt`, `sitemap.xml`, `site.webmanifest`: archivos básicos para publicación.
-- `404.html`: página para rutas inexistentes en GitHub Pages.
+El inglés está en la raíz y el español en `/es/`. Cada página enlaza a su par en el otro idioma con el selector EN / ES y con `hreflang`.
 
-## Publicación en GitHub Pages
+| Página | Inglés | Español |
+|---|---|---|
+| Inicio | `index.html` | `es/index.html` |
+| Investigación | `research/index.html` | `es/investigacion/index.html` |
+| Experiencia | `experience/index.html` | `es/experiencia/index.html` |
+| CV | `cv/index.html` | `es/cv/index.html` |
 
-1. Subir el contenido de esta carpeta a un repositorio.
-2. Activar GitHub Pages desde `Settings > Pages`.
-3. Para publicarlo como sitio principal, usar el repositorio `maxosorio-research.github.io`.
-4. Si el nombre final del repositorio es distinto, actualizar las URLs canónicas en `index.html`, `robots.txt` y `sitemap.xml`.
+Otros archivos:
+
+- `assets/css/site.css`: todos los estilos (paleta y tipografías en `:root`).
+- `assets/img/`: retrato, escudos de la UAI y de la Autónoma, favicon e imágenes de Jano (hoy fuera del sitio).
+- `assets/docs/`: CV en PDF y resumen ejecutivo del CDIR.
+- `Publicaciones/index.html`: dirección antigua, que redirige a `/es/investigacion/`.
+- `404.html`, `robots.txt`, `sitemap.xml`, `site.webmanifest`, `.nojekyll`.
+
+Las rutas de recursos y enlaces internos empiezan con `/`. Por eso, para verlo en el computador hay que servirlo desde la raíz del repositorio (por ejemplo, `python -m http.server`) y no abriendo los archivos con doble clic.
+
+## Sistema visual
+
+- Colores: marfil `#f8f7f3` (fondo), verde Oxford `#123b32` (títulos), tinta `#202321` (texto), burdeos `#762d3d` (enlaces), piedra `#696a64` (texto secundario) y línea `#deddd6`.
+- Tipografías: EB Garamond (nombre y títulos), Source Serif 4 (texto), Inter (navegación y datos) e IBM Plex Mono (años), cargadas desde Google Fonts.
+
+## Agregar o cambiar contenido
+
+- Cada cambio va en las dos versiones, la inglesa y la española.
+- Una página nueva necesita su enlace en el menú de todas las páginas, su par en el otro idioma con `hreflang` y su entrada en `sitemap.xml`.
