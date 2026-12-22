@@ -17,7 +17,7 @@ Otros archivos:
 
 - `assets/css/site.css`: todos los estilos (paleta y tipografías en `:root`).
 - `assets/img/`: retrato, escudos de la UAI y de la Autónoma, favicon e imágenes de Jano (hoy fuera del sitio).
-- `assets/docs/`: CV en PDF y resumen ejecutivo del CDIR.
+- `assets/docs/`: CV en PDF, y resumen ejecutivo e informe de la prueba piloto del CDIR, en español e inglés.
 - `Publicaciones/index.html`: dirección antigua, que redirige a `/es/investigacion/`.
 - `404.html`, `robots.txt`, `sitemap.xml`, `site.webmanifest`, `.nojekyll`.
 
